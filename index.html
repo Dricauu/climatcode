@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="ClimatCode : recherche de codes défauts de climatisation, DRV et pompes à chaleur.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>ClimatCode</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./search.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="branding"><div class="logo">CLIMAT<span>CODE</span></div><div class="subtitle">L’assistant de dépannage climatique</div></div>
+      <button id="install" class="icon-btn" type="button" aria-label="Installer ClimatCode" title="Installer ClimatCode">＋</button>
+    </header>
+    <section id="catalog">
+      <nav class="tabs" aria-label="Navigation">
+        <button data-tab="codes" aria-pressed="true" class="active">Codes</button><button data-tab="favorites" aria-pressed="false">Favoris</button><button data-tab="history" aria-pressed="false">Récents</button>
+      </nav>
+      <div class="search-wrap"><span aria-hidden="true" class="magnifier"></span><input id="query" type="search" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Code, marque ou référence…" aria-label="Rechercher un code, une marque ou une référence"><button id="clear" class="text-btn" aria-label="Effacer la recherche" hidden>×</button></div>
+      <div class="filters">
+        <label><span>MARQUE</span><select id="brand"><option value="Toutes">Toutes les marques</option></select></label>
+        <label><span>SYSTÈME</span><select id="system"><option value="Tous">Tous les systèmes</option></select></label>
+      </div>
+      <div class="chips" id="chips" aria-label="Marques"></div>
+      <div class="result-header"><h1 id="heading">Codes défauts</h1><span id="count" aria-live="polite"></span></div>
+      <div id="results" class="results" aria-label="Résultats"></div>
+      <button class="outline" type="button" id="more" hidden>Afficher plus</button>
+      <footer><span id="database-size"></span><br>Base non exhaustive. Les codes varient selon les gammes.<br><span id="offline-state" role="status">Mode hors ligne : préparation…</span></footer>
+    </section>
+    <section id="detail" hidden></section>
+  </main>
+  <dialog id="install-dialog">
+    <div class="dialog-head"><h2>Installer ClimatCode</h2><button class="text-btn" id="close-install" aria-label="Fermer">×</button></div>
+    <p><strong>Sur iPhone :</strong> ouvre cette adresse dans Safari, touche Partager puis Sur l’écran d’accueil. Active « Ouvrir comme app web » si l’option apparaît, puis Ajouter.</p>
+    <p><strong>Sur Android :</strong> ouvre cette adresse dans Chrome, puis le menu et choisis Installer l’application ou Ajouter à l’écran d’accueil.</p>
+    <p class="muted">Laisse la première ouverture se terminer avec Internet pour préparer la consultation hors ligne.</p>
+    <button class="primary" id="done-install">Compris</button>
+  </dialog>
+  <noscript>Active JavaScript pour consulter les codes.</noscript>
+</body>
+</html>
